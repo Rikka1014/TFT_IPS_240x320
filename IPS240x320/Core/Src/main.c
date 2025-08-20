@@ -26,6 +26,7 @@
 /* USER CODE BEGIN Includes */
 #include "lcd_init.h"
 #include "lcd.h"
+#include "pic.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -102,11 +103,12 @@ int main(void)
   while (1)
   {
     LCD_ShowString(10, 100, "Hello World!", BLACK, GREEN, 32, 0);//显示字符串
-
+    HAL_Delay(500);
     // LCD_DrawRectangle(5, 5, 100, 100, DARKBLUE);  // 在屏幕上绘制一个黑色矩形框
     // HAL_Delay(500);
     // LCD_DrawRectangle(5, 5, 100, 100, GREEN);  // 在屏幕上绘制一个黑色矩形框
-    HAL_Delay(500);
+    LCD_ShowPicture(0, 0, 40, 40, gImage_1);//显示图片
+    HAL_Delay(1500);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
