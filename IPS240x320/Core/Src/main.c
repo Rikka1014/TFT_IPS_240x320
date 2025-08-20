@@ -92,7 +92,6 @@ int main(void)
   MX_DMA_Init();
   MX_SPI1_Init();
   /* USER CODE BEGIN 2 */
-  HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_RESET);
   LCD_Init(); // 初始化LCD
   LCD_Fill(0,0,LCD_W,LCD_H,YELLOW);
   HAL_Delay(50);
@@ -102,10 +101,12 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    LCD_DrawRectangle(5, 5, 100, 100, DARKBLUE);  // 在屏幕上绘制一个黑色矩形框
+    LCD_ShowString(10, 100, "Hello World!", BLACK, GREEN, 32, 0);//显示字符串
+
+    // LCD_DrawRectangle(5, 5, 100, 100, DARKBLUE);  // 在屏幕上绘制一个黑色矩形框
+    // HAL_Delay(500);
+    // LCD_DrawRectangle(5, 5, 100, 100, GREEN);  // 在屏幕上绘制一个黑色矩形框
     HAL_Delay(500);
-    LCD_DrawRectangle(5, 5, 100, 100, GREEN);  // 在屏幕上绘制一个黑色矩形框
-    HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
