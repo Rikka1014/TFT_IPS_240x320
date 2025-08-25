@@ -12,7 +12,8 @@
 
 
 #define LCD_W 240
-#define LCD_H 240
+// #define LCD_H 240
+#define LCD_H 320
 
 
 

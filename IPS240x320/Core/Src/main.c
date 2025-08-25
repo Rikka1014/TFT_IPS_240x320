@@ -93,21 +93,26 @@ int main(void)
   MX_DMA_Init();
   MX_SPI1_Init();
   /* USER CODE BEGIN 2 */
-  LCD_Init(); // 初始化LCD
+
+  // 初始化LCD
+  LCD_Init();
   LCD_Fill(0,0,LCD_W,LCD_H,YELLOW);
   HAL_Delay(50);
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    LCD_ShowString(10, 100, "Hello World!", BLACK, GREEN, 32, 0);//显示字符串
+    LCD_ShowString(10, 100, "Hello World!", GREEN, BLUE, 32, 0);//显示字符串 (参数：x坐标，y坐标，字符串内容，字体颜色，背景颜色，字体大小（12、16、24、32），是否叠加) 是否叠加设为1时，背景色无效
+    HAL_Delay(500);
+    LCD_ShowString(10, 150, "klysmts", BLACK, GREEN, 32, 1);//显示字符串
     HAL_Delay(500);
     // LCD_DrawRectangle(5, 5, 100, 100, DARKBLUE);  // 在屏幕上绘制一个黑色矩形框
     // HAL_Delay(500);
     // LCD_DrawRectangle(5, 5, 100, 100, GREEN);  // 在屏幕上绘制一个黑色矩形框
-    LCD_ShowPicture(0, 0, 40, 40, gImage_1);//显示图片
+    LCD_ShowPicture(0, 0, 40, 40, gImage_1);//显示图片 （参数：x坐标，y坐标，图片长度，图片宽度，图片数组）
     HAL_Delay(1500);
     /* USER CODE END WHILE */
 
